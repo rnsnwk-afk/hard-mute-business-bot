@@ -1,0 +1,41 @@
+[Unit]
+Description=Hard Mute Business - удаление сообщений через Telegram Business
+Documentation=file:/root/bot/main.py
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/bot
+# путь абсолютный и указывает на venv самого бота: полагаться на PATH нельзя,
+# systemd запускает процесс с окружением, в котором чужих venv не будет
+ExecStart=/root/bot/.venv/bin/python3 -u /root/bot/main.py
+
+# .env читает сам main.py через python-dotenv, относительно WorkingDirectory,
+# поэтому EnvironmentFile здесь не нужен - иначе значения с пробелами и
+# кавычками разберутся вторым парсером иначе, чем ожидает код
+
+Restart=always
+RestartSec=5
+# бот ловит SIGTERM и на выходе дописывает состояние и закрывает сессию,
+# так что даём ему это доделать и не добиваем раньше времени
+KillSignal=SIGTERM
+TimeoutStopSec=20
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=hardmute
+
+# токен лежит в .env - ограничиваем, что процессу вообще доступно
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=false
+ReadWritePaths=/root/bot
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+
+[Install]
+WantedBy=multi-user.target
