@@ -12,7 +12,11 @@
 
 <p align="center"><strong>Мут собеседника в личке через Telegram Business: сообщения удаляются у обоих</strong></p>
 
-<p align="center"><sub>Python · aiogram 3 · <a href="LICENSE">MIT</a></sub></p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/aiogram-3.x-2CA5E0?logo=telegram&logoColor=white" alt="aiogram 3">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT"></a>
+</p>
 
 ## <a><img src="docs/readme/mute.svg" width="35" alt="" align="absmiddle"></a>О проекте
 
